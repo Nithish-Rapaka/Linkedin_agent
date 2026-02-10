@@ -1,0 +1,66 @@
+{% extends "agent/base.html" %}
+{% block content %}
+
+<h2 class="text-2xl font-bold text-center text-linkedin mb-6">
+  LinkedIn AI Agent
+</h2>
+
+<form method="post" action="{% url 'linkedin_login' %}" class="space-y-4">
+  {% csrf_token %}
+
+  <!-- Client ID -->
+  <input
+    type="text"
+    name="client_id"
+    placeholder="LinkedIn Client ID"
+    required
+    class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-linkedin"
+  />
+
+  <!-- Client Secret with Toggle -->
+  <div class="relative">
+    <input
+      id="clientSecret"
+      type="password"
+      name="client_secret"
+      placeholder="LinkedIn Client Secret"
+      required
+      class="w-full border rounded-lg p-3 pr-14 focus:outline-none focus:ring-2 focus:ring-linkedin"
+    />
+
+    <!-- Toggle Button -->
+    <button
+      type="button"
+      onclick="toggleSecret()"
+      class="absolute inset-y-0 right-3 flex items-center text-sm font-medium text-gray-500 hover:text-gray-800"
+    >
+      <span id="toggleText">Show</span>
+    </button>
+  </div>
+
+  <!-- Submit -->
+  <button
+    type="submit"
+    class="w-full bg-linkedin text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+  >
+    Connect LinkedIn
+  </button>
+</form>
+
+<!-- Toggle Script -->
+<script>
+  function toggleSecret() {
+    const input = document.getElementById("clientSecret");
+    const text = document.getElementById("toggleText");
+
+    if (input.type === "password") {
+      input.type = "text";
+      text.innerText = "Hide";
+    } else {
+      input.type = "password";
+      text.innerText = "Show";
+    }
+  }
+</script>
+
+{% endblock %}

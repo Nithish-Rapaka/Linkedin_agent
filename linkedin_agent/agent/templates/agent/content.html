@@ -1,0 +1,52 @@
+{% extends "agent/base.html" %}
+{% block content %}
+
+<h3 class="text-xl font-semibold text-linkedin mb-4">
+  Hello {{ profile.name }}
+</h3>
+
+<form
+  method="post"
+  action="{% url 'post' %}"
+  enctype="multipart/form-data"
+  class="space-y-4"
+>
+  {% csrf_token %}
+
+  <textarea
+    name="content"
+    rows="5"
+    placeholder="Write your post or AI prompt..."
+    required
+    class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-linkedin"
+  ></textarea>
+
+  <input
+    type="file"
+    name="image"
+    accept="image/*"
+    class="w-full text-sm text-gray-600"
+  />
+
+  <div class="flex gap-3">
+    <button
+      type="submit"
+      name="action"
+      value="ai"
+      class="flex-1 bg-gray-800 text-white py-2 rounded-lg hover:bg-gray-900"
+    >
+      🤖 Generate using AI
+    </button>
+
+    <button
+      type="submit"
+      name="action"
+      value="post"
+      class="flex-1 bg-linkedin text-white py-2 rounded-lg hover:bg-blue-700"
+    >
+      🚀 Post
+    </button>
+  </div>
+</form>
+
+{% endblock %}
